@@ -330,7 +330,6 @@ struct ConfigInstaller {
                 ("PreToolUse", 5, false),
                 ("PostToolUse", 5, true),
                 ("PostToolUseFailure", 5, true),
-                ("PermissionRequest", 86400, false),
                 ("Stop", 5, true),
                 // Fires *instead of* Stop when the turn ends on an API error
                 // (rate limit, overload, auth, billing…). It is the only
@@ -340,7 +339,7 @@ struct ConfigInstaller {
                 ("SubagentStop", 5, true),
                 ("SessionStart", 5, false),
                 ("SessionEnd", 5, true),
-                ("Notification", 86400, false),
+                ("Notification", 5, false),
                 ("PreCompact", 5, true),
             ],
             versionedEvents: [
@@ -364,11 +363,6 @@ struct ConfigInstaller {
                 ("UserPromptSubmit", 5, false),
                 ("PreToolUse", 5, false),
                 ("PostToolUse", 5, false),
-                // Codex fires PermissionRequest before shell escalation /
-                // managed-network approvals. Without this hook the panel
-                // stays in "running" and the approval sound never plays —
-                // see issue #145 and developers.openai.com/codex/hooks.
-                ("PermissionRequest", 86400, false),
                 ("PreCompact", 5, false),
                 ("PostCompact", 5, false),
                 ("SubagentStart", 5, false),
@@ -387,7 +381,6 @@ struct ConfigInstaller {
             events: [
                 ("SessionStart", 10000, false),
                 ("SessionEnd", 10000, false),
-                ("BeforeTool", 86400000, false),
                 ("AfterTool", 10000, false),
                 ("BeforeAgent", 10000, false),
                 ("AfterAgent", 10000, false),
@@ -452,13 +445,12 @@ struct ConfigInstaller {
                 ("PreToolUse", 5, false),
                 ("PostToolUse", 5, true),
                 ("PostToolUseFailure", 5, true),
-                ("PermissionRequest", 86400, false),
                 ("Stop", 5, true),
                 ("SubagentStart", 5, true),
                 ("SubagentStop", 5, true),
                 ("SessionStart", 5, false),
                 ("SessionEnd", 5, true),
-                ("Notification", 86400, false),
+                ("Notification", 5, false),
                 ("PreCompact", 5, true),
             ]
         ),
@@ -475,13 +467,12 @@ struct ConfigInstaller {
                 ("PreToolUse", 5, false),
                 ("PostToolUse", 5, true),
                 ("PostToolUseFailure", 5, true),
-                ("PermissionRequest", 86400, false),
                 ("Stop", 5, true),
                 ("SubagentStart", 5, true),
                 ("SubagentStop", 5, true),
                 ("SessionStart", 5, false),
                 ("SessionEnd", 5, true),
-                ("Notification", 86400, false),
+                ("Notification", 5, false),
                 ("PreCompact", 5, true),
             ],
             bridgeSourceOverride: "qoder-cli"
@@ -499,13 +490,12 @@ struct ConfigInstaller {
                 ("PreToolUse", 5, false),
                 ("PostToolUse", 5, true),
                 ("PostToolUseFailure", 5, true),
-                ("PermissionRequest", 86400, false),
                 ("Stop", 5, true),
                 ("SubagentStart", 5, true),
                 ("SubagentStop", 5, true),
                 ("SessionStart", 5, false),
                 ("SessionEnd", 5, true),
-                ("Notification", 86400, false),
+                ("Notification", 5, false),
                 ("PreCompact", 5, true),
             ]
         ),
@@ -597,13 +587,12 @@ struct ConfigInstaller {
                 ("PreToolUse", 5000, false),
                 ("PostToolUse", 5000, true),
                 ("PostToolUseFailure", 5000, true),
-                ("PermissionRequest", 86400000, false),
                 ("Stop", 5000, true),
                 ("SubagentStart", 5000, true),
                 ("SubagentStop", 5000, true),
                 ("SessionStart", 5000, false),
                 ("SessionEnd", 5000, true),
-                ("Notification", 86400000, false),
+                ("Notification", 5000, false),
                 ("PreCompact", 5000, true),
             ]
         ),
@@ -759,7 +748,7 @@ struct ConfigInstaller {
                 ("Stop", 5, true),
                 ("SubagentStart", 5, true),
                 ("SubagentStop", 5, true),
-                ("Notification", 86400, false),
+                ("Notification", 5, false),
                 ("PreCompact", 5, true),
             ]
         case .nested:
@@ -808,8 +797,7 @@ struct ConfigInstaller {
                 ("pre_tool_use", 5, false),
                 ("post_tool_use", 5, true),
                 ("post_tool_use_failure", 5, true),
-                ("permission_request", 86400, false),
-                ("notification", 86400, false),
+                ("notification", 5, false),
                 ("subagent_start", 5, true),
                 ("subagent_stop", 5, true),
                 ("stop", 5, true),
@@ -894,7 +882,7 @@ struct ConfigInstaller {
             // documented default rather than a day-long ceiling nothing should ever reach.
             return [
                 ("PreInvocation", 5, false),
-                ("PreToolUse", 30, false),
+                ("PreToolUse", 5, false),
                 ("PostToolUse", 5, false),
                 ("Stop", 5, false),
             ]
@@ -913,7 +901,6 @@ struct ConfigInstaller {
                 ("SessionStart", 5, false),
                 ("UserPromptSubmit", 5, true),
                 ("PreToolUse", 5, false),
-                ("PermissionRequest", 86400, false),
                 ("PostToolUse", 5, true),
                 ("PostToolUseFailure", 5, true),
                 ("Stop", 5, true),
@@ -935,7 +922,6 @@ struct ConfigInstaller {
                 ("SessionStart", 5, false),
                 ("UserPromptSubmit", 5, true),
                 ("PreToolUse", 5, false),
-                ("PermissionRequest", 10, false),
                 ("PostToolUse", 5, true),
                 ("SubagentStart", 5, true),
                 ("SubagentStop", 5, true),
@@ -955,8 +941,7 @@ struct ConfigInstaller {
             ("PreToolUse", 5, false),
             ("PostToolUse", 5, true),
             ("PostToolUseFailure", 5, true),
-            ("PermissionRequest", 86400, false),
-            ("Notification", 86400, false),
+            ("Notification", 5, false),
             ("SubagentStart", 5, true),
             ("SubagentStop", 5, true),
             ("Stop", 5, true),
@@ -1046,7 +1031,7 @@ struct ConfigInstaller {
     }
 
     /// Hook script version — bump this when the script template changes
-    private static let hookScriptVersion = 6
+    private static let hookScriptVersion = 7
 
     /// Hook script for Claude Code (dispatcher: bridge binary → nc fallback).
     /// The fallback, like the bridge, sends only to a socket this user owns
@@ -1065,11 +1050,7 @@ struct ConfigInstaller {
         _ITERM_GUID="${ITERM_SESSION_ID##*:}"
         TERM_INFO="\\"_term_app\\":\\"${TERM_PROGRAM:-}\\",\\"_iterm_session\\":\\"${_ITERM_GUID:-}\\",\\"_tty\\":\\"$(tty 2>/dev/null || true)\\",\\"_ppid\\":$PPID"
         PATCHED="${INPUT%\\}},${TERM_INFO}}"
-        if echo "$INPUT" | grep -q '"PermissionRequest"'; then
-          echo "$PATCHED" | nc -U -w 120 "$SOCK" 2>/dev/null || true
-        else
-          echo "$PATCHED" | nc -U -w 2 "$SOCK" 2>/dev/null || true
-        fi
+        echo "$PATCHED" | nc -U -w 2 "$SOCK" >/dev/null 2>&1 || true
         """
 
     // MARK: - OpenCode plugin paths
@@ -1838,11 +1819,20 @@ struct ConfigInstaller {
         var hooks = settings[cli.configKey] as? [String: Any] ?? [:]
         let events = compatibleEvents(for: cli)
 
-        let alreadyInstalled = events.allSatisfy { (event, _, _) in
+        let expectedEventNames = Set(events.map { $0.0 })
+        let hasStaleManagedEvent = hooks.contains { (event, value) in
+            guard !expectedEventNames.contains(event),
+                  let entries = value as? [[String: Any]] else { return false }
+            return entries.contains { containsOurHook($0) }
+        }
+        let alreadyInstalled = !hasStaleManagedEvent && events.allSatisfy { (event, timeout, _) in
             guard let entries = hooks[event] as? [[String: Any]] else { return false }
             return entries.contains { entry in
                 guard let hookList = entry["hooks"] as? [[String: Any]] else { return false }
-                return hookList.contains { ($0["command"] as? String) == hookCommand }
+                return hookList.contains {
+                    ($0["command"] as? String) == hookCommand
+                        && ($0["timeout"] as? Int) == timeout
+                }
             }
         }
         if alreadyInstalled && !hasStaleAsyncKey(hooks) { return true }
@@ -1985,14 +1975,9 @@ struct ConfigInstaller {
 
         let root = parseJSONFile(at: cli.fullPath, fm: fm) ?? [:]
         var hooks = root[cli.configKey] as? [String: Any] ?? [:]
-        if cli.source == "traecli-next" || cli.format == .traeIDE {
-            // Clean up CodeIsland-managed entries written with the old
-            // Cursor-style event names (beforeReadFile, stop, …): Trae CLI Next
-            // rejects them, and TraeCode never fires them. The loop below only
-            // replaces entries under the current event names, so without this
-            // an upgraded install would keep the dead keys forever.
-            hooks = removeManagedHookEntries(from: hooks)
-        }
+        // Always strip previous CodeIsland-managed entries across all events so
+        // removed blocking hooks (e.g. PermissionRequest, BeforeTool) never linger.
+        hooks = removeManagedHookEntries(from: hooks)
         // Quote the path in case home directory contains spaces or special characters
         let quotedBridge = bridgeCommand.contains(" ") ? "\"\(bridgeCommand)\"" : bridgeCommand
         let bridgeSource = cli.bridgeSourceOverride ?? cli.source

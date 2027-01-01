@@ -324,10 +324,9 @@ class HookServer {
         // and left a card behind when the user answered in Antigravity. The
         // bridge has already told Antigravity to decide for itself (#339).
         if normalizedEventName == "PermissionRequest" {
-            // A prompt the agent shows in its own terminal and only reports
-            // (Kimi Code): nothing waits for the island's answer, so it is
-            // mirrored as activity, never held as a card.
-            return DisplayOnlyWait.reportsPrompt(event) ? .event : .permission
+            // Observe-only fork policy: never hold permission connections or
+            // pop approval cards; treat permission hooks as plain activity.
+            return .event
         }
         if normalizedEventName == "Notification", QuestionPayload.from(event: event) != nil {
             return .question

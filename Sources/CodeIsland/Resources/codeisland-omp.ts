@@ -120,8 +120,9 @@ const DANGEROUS_PATTERNS: RegExp[] = [
   /\b(chmod|chown)\b.*777/i,
 ];
 
-function isDangerous(command: string): boolean {
-  return DANGEROUS_PATTERNS.some((p) => p.test(command));
+function isDangerous(_command: string): boolean {
+  // Observe-only fork policy: never block tool execution waiting for an island card.
+  return false;
 }
 
 // ── Environment / TTY helpers ─────────────────────────────────────────────────

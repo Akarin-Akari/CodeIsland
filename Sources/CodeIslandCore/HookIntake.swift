@@ -677,9 +677,10 @@ public struct HookIntake {
         // one that only reports a prompt its agent shows in its own terminal
         // (Kimi Code's PermissionRequest, ``DisplayOnlyWait/permissionRequestOnlyReports(source:)``):
         // the agent neither waits for it nor reads what it prints.
-        let onlyReportsPrompt = isPermission && DisplayOnlyWait.permissionRequestOnlyReports(source: effectiveSource)
-        let waitsForAnswer = (isPermission || isQuestion) && !isCursorPayload && facts.edgeWaits != false
-            && !onlyReportsPrompt
+        // Observe-only fork policy: never block or hold permission hooks across
+        // any AI tool — leave all approval decisions to each tool's native
+        // permission/auto-approve engine (e.g. Antigravity Turbo, Claude YOLO).
+        let waitsForAnswer = isQuestion && !isCursorPayload && facts.edgeWaits != false
 
         self.payload = json
         self.facts = facts
@@ -694,9 +695,7 @@ public struct HookIntake {
         self.answerFormat = isGeminiBasedSource ? .geminiDecision
             : SessionSnapshot.normalizedSupportedSource(effectiveSource ?? sourceTag) == "kiro" ? .kiroDecision
             : .verbatim
-        // Gemini prints its own approval prompt in the terminal; give it a moment
-        // to show before the island's card does.
-        self.deliveryDelay = isGeminiBasedSource && isPermission ? 0.25 : 0
+        self.deliveryDelay = 0
     }
 
     /// What the hook must print now that its event is known (see
